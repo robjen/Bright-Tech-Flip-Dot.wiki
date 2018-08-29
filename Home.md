@@ -17,3 +17,36 @@ So I'm going to reverse engineer the language of the controller and hopefully ma
 Read my efforts to [[reverse engineer the protocol|Protocol-Analysis]]  (please let me know anything else you find!)
 
 [[Go to the Summary of what I know so far| Bright-Tech-Protocol]] (can you help expand this?)
+
+## Display Connections
+
+The display units are designed for use in public transport vehicles or train stations and bus stops. They come in both LED and flip dot types or a hybrid BrightDot type that is a flip dot with an LED under each dot.
+
+I'm mostly interested in the [flip dot](https://en.wikipedia.org/wiki/Flip-disc_display) types of display which are rather pleasing to watch changing, but what I've learnt here about the protocol and connects will no doubt work for the LED types as well. 
+
+Designed for use on bus and coaches the display is designed to run at 24V DC and communicate over RS485
+
+RS485 is a standard for connection **it is not a protocol** basically it is RS232 'standard serial' but signalled with a differential voltage on 2 wires. this makes it much less prone to noise and can travel over wires perhaps 1km long. It is used in industry, motorway signs, public information signs and transport i.e. low data rate but quite harsh environments.
+
+### Power and Data
+
+You can find cheap RS485 USB dongles on ebay and amazon, but be aware that many don't play well with windows 10
+
+You might get away with 12V supply? I have not tested this. I've run the display as low as 19V an old laptop power supply is ideal for this if you don't have a bench supply to hand, of course I would **never exceed the 24V rating** and don't get the wiring wrong (although it looks like there is a diode in the display I have to protect against this)
+
+TODO insert images of connectors power and data
+
+TODO label images with what is what ...
+
+
+### Address and Test Modes
+
+Each display has its own address which is set by switches under the back cover, the board is also covered in jumpers that probably change behaviour and enter other test modes for servicing, I have not played with any of the jumper settings only the switches.
+
+TODO insert image inside and switches
+
+The address selection switch also enables a number of short test modes on the display which then active when the unit is powered up
+
+I strongly advise you to power off the display before opening the back to change any settings and take some simple static precautions, these things are robust but a zap of static could kill the CPU
+
+TODO list the test modes that I have found and detail address range
