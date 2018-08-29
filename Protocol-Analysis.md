@@ -89,9 +89,59 @@ Now, on to what I've learnt about the display message format
 So we have a great example in the large destination sign in the original capture which is meant to display something like this:
 
     Langstone Business    9
-              Park
+            Park
 
 
-You will see how I got to that conclusion as I worked out the sections of the message
+You will see how I got to that conclusion as I worked out the sections of the message. So far I only have one long valid message which with much experimentation I have broken down as follows
 
 
+    Value   ASCII    Notes
+    02               start
+    31        1      display address '1'
+    27               length of message ALL bytes after this one
+    E5               Command - probably means 'text display'
+
+    E5               text Section start ? not sure why this is E5 again ?
+    20               display offset Y  0x20 appears to be top pixel of display,
+                     playing with this I could move this text section pixel by pixel 
+    9C               display offset X  0x20 appears to be left pixel
+                     as above I could use this to move this text about pixel by pixel
+    AA               font select, worked out a number of fonts the display contains
+    39        9      ASCII data of text string
+
+    E4               new test section start, again why E4? dont know
+    20               Y offset 
+    28               X offset
+    A6               Font
+    4C        L      ASCII data ...
+    61        a
+    6E        n
+    67        g
+    73        s
+    74        t
+    6F        o
+    6E        n
+    65        e
+    20       ' '
+    42        B
+    75        u
+    73        s
+    69        i
+    6E        n
+    65        e
+    73        s
+    73        s
+
+    E4               new test section start, again why E4? dont know
+    28               Y offset (notice second line 8 pixels down from top 0x20)
+    4E               X offset sort of central to previous section
+    A6               font same as above
+    50        P      ASCII data ...
+    61        a
+    72        r
+    6B        k
+
+    FE               END OF TEXT,  inserting this anywhere above end text input
+
+    98               checksum
+    BC               checksum
