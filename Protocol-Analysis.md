@@ -99,7 +99,11 @@ You will see how I got to that conclusion as I worked out the sections of the me
 * 27 length, must be correct or display gets out of sync 
 * E5 after length seems to be a 'command' to start this text display mode
 * E5 or E4 are section headers there is no length in a section its ends on next section header or end of text data
+  * need to work out why/if both of these are valid? maybe one means route number
 * sections give position Y,X and a font selection before ASCII data
+  * Y 0x20 is the top pixel of display, values lower than this do work with the text starting to draw off the display area. I'm not sure if there is an upper limit but I suspect there is as commands are high values > E0. There are times when Y is ignored (based on combination of font and or text data length the display auto centres things) 
+  * X 0x20 is the left pixel of display, as with Y lower values work and again suspect an upper limit. again this can will be ignored with some fonts and messages length combinations)
+  * font so far have found my display contains 16 fonts? some im not sure about yet
 * ASCII data clearly visible upper and lower case and a lot of punctuation works
 * FE seems to mean end of all text inserting this at any point means further sections are ignored
 * checksum - if I could calculate this I'm pretty certain I could display anything immediately, but I have the workaround
@@ -159,4 +163,19 @@ so we get:
     BC               checksum
 
 
+## Display your own messages
+
+Taking all that I learnt from playing with the display and given the limitation of the small 20x14 display I have crafted the following message....
  
+    02 31 17 E5 E4 20 20 A0 52 4F 42 45 52 54 E4 27 20 A0 52 6F 62 65 72 74 FE FF FF
+                            R  O  B  E  R  T              R  o  b  e  r  t
+    follow this with a 'poll'
+    02 31 03 E1 D5 13
+
+<todo insert image of this result>
+
+Success! 
+
+I can now send text to the display, I used upper and lower case so you can see its a proportional font, I can probably squeeze 4 well chosen characters per line or I could write 3 in a large font (its original purpose as a route number display)
+
+if you go to the [[protocol page|Bright-Tech-Protocol] I've documents everything I've found out so far 
