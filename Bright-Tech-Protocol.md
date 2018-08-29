@@ -121,7 +121,7 @@ So far I've only managed to reverse engineer a few of the text modes and I notic
 
 Offsets in x and y probably have an upper limit so as not to be mistaken for control character codes so maybe 00-C0 ? I don't think they made displays of 200 wide?
 
-in some drawing cases offsets are simply ignored
+in some cases drawing offsets are simply ignored and everything centres automatically
 
 ### Text Font
 
@@ -145,6 +145,32 @@ all of them appear proportional, but that only really shows in the lower case ch
       ae = larger font offset ascii seems to have added 15 0x19 to character value 'R' -> 'k' maybe different char set
       af = all on dot?  maybe a test mode? or maybe the chars were just filled blocks maybe the bitmap mode .... ??
 
+#### ASCII character set
+
+To Be Determined .... 
+
+Will test what characters are available in the fonts and describe or photo the symbols, first test of some large symbols tells me they are much larger than my display can do ... I will need to adjust the offsets to see them in segments
+
+
+
+from a manual on bright tech programmer software ... symbols I might expect to find are 
+* steam train    0130
+* steam locomotive
+* train carriage
+* high speed train left
+* high speed train right
+* high speed train carraige
+* disabled
+* no smoking
+* sailing boat
+* car farry
+* aeroplane
+* school type 1
+* school type 2
+* 1 col space
+* 2 col space
+* 3 col space
+* 4 col space      0148
 
 
 
