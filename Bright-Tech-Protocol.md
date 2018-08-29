@@ -24,3 +24,9 @@ see [[work around | Protocol-Analysis#getting-past-bad-checksum]] hope that migh
 So far I have guessed/worked out the following
 
 ## Text Section
+
+Text sections seem to be described as follows
+
+## Bitmap mode
+
+Sorry cant find a direct bitmap mode yet ... but I am still experimenting
