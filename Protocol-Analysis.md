@@ -1,5 +1,7 @@
 # Protocol Analysis 
 
+## Confirm Findings
+
 so I had a few examples of transmissions on the RS485 bus (see Matts page) ... I've added some notes to those transactions (these are in decimal I'll be using hex after this ... )
 
     0, 0,                                                            Break condition 
@@ -54,10 +56,23 @@ Like Matt I can send the long message string to my very small display and see th
 
 This displays immediately the message is received, so I edit 'La' to 'Ab' and send the message again ... it is ignored as I would expect since the checksum is wrong so how am I going to get past this hurdle ?
 
-# Getting past bad checksum 
+
+## Getting past bad checksum 
+
+So Matt gave us the clue but he did not make it clear how he got his own string on the display 
 
 So here is a real find ... it looks like there might be a 'feature' (bug) in the display firmware we can exploit !
 
-After playing around some more I discover the following ....
+After playing around some more I discover how he did it and I'll make it clearer to understand ...
 
-If you send a message with a bad checksum and then 'poll' the display it shows the message you sent!  its like it has flushed the bad data or somehow the poll with a good check sum has completed the message process.
+If you send a message with a bad checksum **and then 'poll'** the display it shows the message you sent last (ignoring the checksum it seems)
+
+    I'll mix ascii and HEX just so strings are clearer I hope this help
+    
+    <STX>1'åå œª9ä (¦Langstone Businessä(N¦Parkþ˜¼L <ENQ>      - message displayed
+    
+    <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - nothing ;-(
+    
+    but ...
+    <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - (nothing but wait ...)
+    02 31 03 E1 D5 13                                             - (poll ... and message above is processed) 
