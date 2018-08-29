@@ -172,10 +172,10 @@ Taking all that I learnt from playing with the display and given the limitation 
     follow this with a 'poll'
     02 31 03 E1 D5 13
 
-<todo insert image of this result>
+todo insert image of this result
 
 Success! 
 
 I can now send text to the display, I used upper and lower case so you can see its a proportional font, I can probably squeeze 4 well chosen characters per line or I could write 3 in a large font (its original purpose as a route number display)
 
-if you go to the [[protocol page|Bright-Tech-Protocol] I've documents everything I've found out so far 
+if you go to the [[protocol page|Bright-Tech-Protocol]] I've documents everything I've found out so far 
