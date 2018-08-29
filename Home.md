@@ -4,7 +4,11 @@ Having purchased a couple of Bright-Tech flip dot displays on ebay I am on a mis
 
 < add images >
 
-A few people have reversed engineered the Hanover displays allowing them to be salvaged (my example, a 'world clock' for work: [World Clock using Hanover Display](https://www.youtube.com/watch?v=_MjbFt5_sOM) ) and re-used by hobby electronics people but I have found very little about Bright-Tech units.
+A few people have reversed engineered the Hanover displays allowing them to be salvaged and re-used by hobby electronics people, my example a 'world clock' for work: [World Clock using Hanover Display](https://www.youtube.com/watch?v=_MjbFt5_sOM).
 
-The original company folded in about 2010 and there is a company that services the remaining units (Candella) of which there must be thousands in the field! ... So as the vehicles they are in age and are replaced there must be a hackers/hobbyist market out there soon!
+But I have found very little about Bright-Tech units...
+
+The original company folded in about 2010 and there is a company that services the remaining units (Candella) of which there must be thousands in the field! ... So as the vehicles age and are replaced there must be a hackers/hobbyist market out there soon!
+
+My starting point is the 2 displays I have + the efforts of [Matt](https://mattscode.com/category/flip-dot/) who started looking at the protocol but than abandon that in favour of building his own control board (very nice but high effort).
 
