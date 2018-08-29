@@ -2,7 +2,7 @@
 
 Having purchased a couple of Bright-Tech flip dot displays on ebay I am on a mission to bring these back to life
 
-< todo add images >
+![Flip Dot](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180828_194558_sml.jpg)
 
 A few people have reversed engineered the Hanover displays allowing them to be salvaged and re-used by hobby electronics people, my example a 'world clock' for work: [World Clock using Hanover Display](https://www.youtube.com/watch?v=_MjbFt5_sOM).
 
@@ -14,6 +14,6 @@ My starting point is the 2 displays I have + the efforts of [Matt](https://matts
 
 So I'm going to reverse engineer the language of the controller and hopefully make these easier to use
 
-Read my efforts to [[reverse engineer the protocol|Protocol-Analysis]]  (please let me know anything you find!)
+Read my efforts to [[reverse engineer the protocol|Protocol-Analysis]]  (please let me know anything else you find!)
 
-[[Go to the Summary of what I know so far| Bright-Tech-Protocol]]
+[[Go to the Summary of what I know so far| Bright-Tech-Protocol]] (can you help expand this?)
