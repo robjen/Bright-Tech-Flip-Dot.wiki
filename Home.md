@@ -12,3 +12,4 @@ The original company folded in about 2010 and there is a company that services t
 
 My starting point is the 2 displays I have + the efforts of [Matt](https://mattscode.com/category/flip-dot/) who started looking at the protocol but than abandon that in favour of building his own control board (very nice but high effort).
 
+So I'm going to reverse engineer the language of the controller and hopefully make these easier to use
