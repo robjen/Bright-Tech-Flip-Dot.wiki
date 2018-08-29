@@ -119,10 +119,13 @@ so we get:
 
     E5               text Section start ? not sure why this is E5 again ?
                      following sections are marked E4  maybe E5 = route number ?
+
     20               display offset Y  0x20 appears to be top pixel of display,
-                     playing with this I could move this text section pixel by pixel 
+                     playing with this I could move this text section pixel by pixel
+ 
     9C               display offset X  0x20 appears to be very left pixel so this is far right
                      as above I could use this to move this text about pixel by pixel
+
     AA               font select, worked out a number of fonts the display contains
     39        9      ASCII data of text string
 
