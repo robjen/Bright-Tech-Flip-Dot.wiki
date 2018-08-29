@@ -24,7 +24,7 @@ The display units are designed for use in public transport vehicles or train sta
 
 I'm mostly interested in the [flip dot](https://en.wikipedia.org/wiki/Flip-disc_display) types of display which are rather pleasing to watch changing, but what I've learnt here about the protocol and connects will no doubt work for the LED types as well. 
 
-Designed for use on bus and coaches the display is designed to run at 24V DC and communicate over RS485
+Designed for use on bus and coaches the display runs at 24V DC and communicate over RS485
 
 RS485 is a standard for connection **it is not a protocol** basically it is RS232 'standard serial' but signalled with a differential voltage on 2 wires. this makes it much less prone to noise and can travel over wires perhaps 1km long. It is used in industry, motorway signs, public information signs and transport i.e. low data rate but quite harsh environments.
 
