@@ -88,8 +88,8 @@ A text section is defined with 4 byte header followed by ASCII data, there is no
     [ t y x f [ASCII data] ]
     
     t = text mode so far testing E0-EF
-    y = y offset 0x20 = top pixel, ignored in some cases (auto centre) off screen offset are valid
-    x = x offset 0x20 = left pixel, ignored in some cases (auto centre) off screen offset are valid
+    y = offset 0x20 = top pixel, ignored in some cases (auto centre) off screen offset are valid
+    x = offset 0x20 = left pixel, ignored in some cases (auto centre) off screen offset are valid
     f = font to use
 
 
