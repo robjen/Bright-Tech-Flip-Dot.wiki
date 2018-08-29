@@ -10,7 +10,7 @@ But I have found very little about Bright-Tech units...
 
 The original company folded in about 2010 and there is a company that services the remaining units (Candella) of which there must be thousands in the field! ... So as the vehicles age and are replaced there must be a hackers/hobbyist market out there soon!
 
-My starting point is the 2 displays I have + the efforts of [Matt](https://mattscode.com/category/flip-dot/) who started looking at the protocol but than abandon that in favour of building his own control board (very nice but high effort).
+My starting point is the 2 displays I have + the efforts of [Matt](https://mattscode.com/category/flip-dot/) who started looking at the protocol but than abandoned that in favour of building his own control board (very nice but high effort).
 
 So I'm going to reverse engineer the language of the controller and hopefully make these easier to use
 
@@ -30,9 +30,9 @@ RS485 is a standard for connection **it is not a protocol** basically it is RS23
 
 ### Power and Data
 
-You can find cheap RS485 USB dongles on ebay and amazon, but be aware that many don't play well with windows 10
+You can find cheap RS485 USB dongles on ebay and amazon, but be aware that many don't play well with windows 10. you can also find transceivers that take TTL levels and convert to RS485 this is the sort of thing an Arduino user might think about.
 
-You might get away with 12V supply? I have not tested this. I've run the display as low as 19V an old laptop power supply is ideal for this if you don't have a bench supply to hand, of course I would **never exceed the 24V rating** and don't get the wiring wrong (although it looks like there is a diode in the display I have to protect against this)
+You might get away with 12V supply? I have not tested this. I've run the display as low as 19V, an old laptop power supply is ideal for this if you don't have a bench supply to hand, of course I would **never exceed the 24V rating** and don't get the wiring wrong (although it looks like there is a diode in the display I have to protect against this)
 
 TODO insert images of connectors power and data
 
@@ -48,5 +48,9 @@ TODO insert image inside and switches
 The address selection switch also enables a number of short test modes on the display which then active when the unit is powered up
 
 I strongly advise you to power off the display before opening the back to change any settings and take some simple static precautions, these things are robust but a zap of static could kill the CPU
+
+Dip switch settings
+* bits 0-3 value 0-F  1-F = address  not sure about 0 ?
+* bits 4-7 select various test modes
 
 TODO list the test modes that I have found and detail address range
