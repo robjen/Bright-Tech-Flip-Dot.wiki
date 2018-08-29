@@ -27,6 +27,7 @@ so I had a few examples of transmissions on the RS485 bus (see Matts page) ... I
     2, 51,  3, 225,  10,  3
 
 
+
 So I can start to see a clear pattern in this ....
 
     0x00,0x00 = break condition on the bus which is pretty logical to me
@@ -180,3 +181,62 @@ Success!
 I can now send text to the display, I used upper and lower case so you can see its a proportional font, I can probably squeeze 4 well chosen characters per line or I could write 3 in a large font (its original purpose as a route number display)
 
 if you go to the [[protocol page|Bright-Tech-Protocol]] I've documents everything I've found out so far 
+
+
+## Additional data sets 
+
+a work in progress area ...
+
+Just to increase my data set (maybe help crack checksum?) I flipped my display address to 2 and 3 edited the messages I was sending and repeated some simple tests
+
+    display address 1:
+    02 31 03 E1 D5 13                                      poll
+    02 31 04 E0 00 90 1A                                   response idle
+    02 31 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67     send big message
+                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
+                73 E4 28 4E A6 50 61 72 6B FE 98 BC
+    02 31 03 E8 44 01                                      response update
+    02 31 15 E5 E5 20 28 A6 6D 61 74 74 73 63 6F 64 65     send my message
+                2E 63 6F 6D FE 98 BC 
+    02 31 03 E1 D5 13                                      poll to update
+    02 31 03 E8 44 01                                      response update
+    02 31 03 E1 D5 13                                      poll 
+    02 31 04 E0 00 90 1A                                   response idle
+    
+    
+    display address 2:
+    02 32 03 E1 F0 0B                                       Poll
+    02 32 04 E0 00 17 2A                                    response idle
+    02 32 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big original message
+                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
+                73 E4 28 4E A6 50 61 72 6B FE 98 BC 
+    02 32 03 E1 F0 0B                                       poll to cause update
+    02 32 03 E8 61 19                                       response update  
+    02 32 17 E5 E4 20 20 A0 52 4F 42 45 52 54 E4 27 20      send my message
+                A0 52 6F 62 65 72 74 FE FF FF 
+    02 32 03 E1 F0 0B                                       poll to cause update
+    02 32 03 E8 61 19                                       response update
+    02 32 03 E1 F0 0B                                       poll
+    02 32 04 E0 00 17 2A                                    response idle
+    02 32 03 E1 F0 0B 
+    02 32 04 E0 00 17 2A 
+
+    display address 3:
+
+    02 33 03 E1 0A 03                                       poll
+    02 33 04 E0 00 6A 3A                                    response idle
+    02 33 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big mesage
+                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
+                73 E4 28 4E A6 50 61 72 6B FE 98 BC
+    02 33 03 E1 0A 03                                       poll to update
+    02 33 03 E8 9B 11                                       response update
+    02 33 17 E5 E4 20 20 A0 52 4F 42 45 52 54 E4 27 20      send my message
+                A0 52 6F 62 65 72 74 FE FF FF 
+    02 33 03 E1 0A 03                                       poll to update
+    02 33 03 E8 9B 11                                       response update
+    02 33 03 E1 0A 03                                       poll
+    02 33 04 E0 00 6A 3A                                    response idle
+    02 33 03 E1 0A 03 
+    02 33 04 E0 00 6A 3A 
+
+
