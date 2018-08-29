@@ -94,6 +94,17 @@ So we have a great example in the large destination sign in the original capture
 
 You will see how I got to that conclusion as I worked out the sections of the message. So far I only have one long valid message which with much experimentation I have broken down as follows
 
+* 02 start condition knew this already
+* 31 address of display change your dip switches inside to 1 or alter this address
+* 27 length, must be correct or display gets out of sync 
+* E5 after length seems to be a 'command' to start this text display mode
+* E5 or E4 are section headers there is no length in a section its ends on next section header or end of text data
+* sections give position Y,X and a font selection before ASCII data
+* ASCII data clearly visible upper and lower case and a lot of punctuation works
+* FE seems to mean end of all text inserting this at any point means further sections are ignored
+* checksum - if I could calculate this I'm pretty certain I could display anything immediately, but I have the workaround
+
+so we get:
 
     Value   ASCII    Notes
     02               start
@@ -102,16 +113,17 @@ You will see how I got to that conclusion as I worked out the sections of the me
     E5               Command - probably means 'text display'
 
     E5               text Section start ? not sure why this is E5 again ?
+                     following sections are marked E4  maybe E5 = route number ?
     20               display offset Y  0x20 appears to be top pixel of display,
                      playing with this I could move this text section pixel by pixel 
-    9C               display offset X  0x20 appears to be left pixel
+    9C               display offset X  0x20 appears to be very left pixel so this is far right
                      as above I could use this to move this text about pixel by pixel
     AA               font select, worked out a number of fonts the display contains
     39        9      ASCII data of text string
 
-    E4               new test section start, again why E4? dont know
-    20               Y offset 
-    28               X offset
+    E4               new test section start, why E4? dont know
+    20               Y offset 0x20 = top of display
+    28               X offset 0x28 = about 1 large character in from left edge (0x20)
     A6               Font
     4C        L      ASCII data ...
     61        a
@@ -132,7 +144,7 @@ You will see how I got to that conclusion as I worked out the sections of the me
     73        s
     73        s
 
-    E4               new test section start, again why E4? dont know
+    E4               new test section start
     28               Y offset (notice second line 8 pixels down from top 0x20)
     4E               X offset sort of central to previous section
     A6               font same as above
@@ -145,3 +157,6 @@ You will see how I got to that conclusion as I worked out the sections of the me
 
     98               checksum
     BC               checksum
+
+
+ 
