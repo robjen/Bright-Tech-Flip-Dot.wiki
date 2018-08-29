@@ -51,6 +51,7 @@ I strongly advise you to power off the display before opening the back to change
 
 Dip switch settings
 * bits 0-3 value 0-F  1-F = address  not sure about 0 ?
-* bits 4-7 select various test modes
+* bits 4-5 select various test modes in combination with 0-3
 
 TODO list the test modes that I have found and detail address range
+
