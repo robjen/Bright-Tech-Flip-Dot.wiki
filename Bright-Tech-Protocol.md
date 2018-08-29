@@ -1,13 +1,13 @@
 # Bright-Tech Protocol
 
-Summary of what I've learnt so far ....
+Summary of what I've learnt so far .... all numbers on this page are in HEX format
 
 ## General Message Format
 
     <start> <addr> <length> <command> [data ...] <checksum 2 bytes>
 
 *  `<start>` = 0x02
-*  `<address>` = ASCII address 0x31 - 0x39 '1'-'9' as set by dip swtich
+*  `<address>` = ASCII address 0x31 - 0x3? '1'-'F'? as set by dip switch
 *  `<length>` = length message following from this byte
 *  `<command>` = command
 *  `[data ...]` = (optional) data content and additional commands like text sections
@@ -16,18 +16,137 @@ Summary of what I've learnt so far ....
    * text section ends when a new section starts (another E5,E4) or FE which seems to mean end of all text
 *  `<checksum 2 bytes>` = yet to work out how to generate but have a work around
 
+The address is use by the controller to select each display in the network, and the display replies using its address in a similar message.
+
+**Messages sent to display appear to wipe off after about 1 minute if the controller stops talking to the display, redrawing the same message will not cause the flips to move again but the LEDs will blink and that is undesirable. But polling the display at a regular interval like 20 seconds appears to keep the image in place without the horrible blink effect.**
+
+## Break Condition
+
+A break condition can be used the 'clear the bus' and probably resets the receiver in each display, this can be signalled from the controller with
+
+    00 00
+
 ## Checksum
 
-see [[work around | Protocol-Analysis#getting-past-bad-checksum]] hope that might be able to crack how to calculate this in the future, for now poll the display after sending message to get it to work
+2 bytes of some shift and add combination I can not yet reverse engineer...
+
+See [[work around | Protocol-Analysis#getting-past-bad-checksum]] I hope that might be able to crack how to calculate this in the future, for now poll the display after sending message to get it to work.
 
 ## Commands
 
 So far I have guessed/worked out the following
 
+#### E0 Display Idle/Ready
+This seems to be to be the response when a display is 'ready'. It appears after the display has finished any power up cycle or is 'holding' an image but it is not the response when it draws a new image (see E8).
+
+    02 31 04 E0 00 90 1A      - display 1 response to poll 
+
+There appears to be 1 data byte returned but so far I've only seen a value of 00
+
+#### E1 Poll Display
+
+Allows controller to Poll display and ask if for a status response? I don't know if data can be appended to this command since I cannot yet calculate the checksum, but just this command code alone with captured correct checksum work fine.
+
+I don't expect the display will ever generate this command
+
+so far I've captured and confirmed the poll of display address 1-3
+
+    02 31 03 E1 D5 13
+    02 32 03 E1 F0 0B
+    02 33 03 E1 0A 03
+
+Polling the display after a command with a bad checksum seems to cause it to execute the previous command
+
+#### E2 unknown
+#### E3 unknown
+#### E4 unknown
+#### E5 Send Text data to display
+
+This command starts a text drawing session on the display, it should be followed a number of Text Sections (don't know how many 1 to 3 work maybe more?) FE should signal the end of this command and then the final checksum added. A bad checksum can be skipped with the poll workaround, but the length should be computed correctly 
+
+    02 31 xx E5 [text section] [text section] FE cs cs
+    
+    xx = length of data following this byte
+    cs = checksum
+
+#### E6 unknown
+#### E7 unknown
+#### E8 Display Refresh
+
+This appears to be the response when the display is/has run a successful draw cycle. I receive it as a response to the one valid message I have and as a response to the poll work around 
+
+    02 31 03 E8 44 01
+
+I does not appear to contain any data bytes
+
 
 ## Text Section
 
-Text sections seem to be described as follows
+A text section is defined with 4 byte header followed by ASCII data, there is no length parameter a new text section will be detected by a new header or end of text/command marker FE. This suggest the font is limited probably 00-7F (full range to be determined), 
+
+    [text section] [text section] FE
+    [ t y x f [ASCII data] ]
+    
+    t = text mode so far testing E0-EF
+    y = y offset 0x20 = top pixel, ignored in some cases (auto centre) off screen offset are valid
+    x = x offset 0x20 = left pixel, ignored in some cases (auto centre) off screen offset are valid
+    f = font to use
+
+
+### text mode
+
+So far I've only managed to reverse engineer a few of the text modes and I notice some of them behave differently based on the ASCII data length (when short it causes auto centre and best font selection to fit). Some might also 'add to' the display while other 'blank then write' this might be to allow things like only single line refresh on 2 line display?
+
+    E0 see below
+    E1 see below
+    E2 did something display ended up blank
+    E3 did something? ended up blank but only that line (after a 2 line test)
+    E4  E5 draw text these appear to have the same effect or the difference is subtle ?  draw text at location using font.
+    E6 dont know
+    E7 native mode? ignore x y f use auto select and centre font for default message 
+       e.g. 'out of service' sent to any display will work (withing its limits of size) ?
+    E8 dont know
+    E9 wiped everything off whole display (had 2 lines defined)??? but later draw remembers what was 'not displayed' ??
+      maybe some sort of additive draw into frame?
+    ea ?
+    eb ?
+    ec ?
+    ed ?
+    ee ?
+    ef ?
+
+
+
+### Text Offsets
+
+Offsets in x and y probably have an upper limit so as not to be mistaken for control character codes so maybe 00-C0 ? I don't think they made displays of 200 wide?
+
+in some drawing cases offsets are simply ignored
+
+### Text Font
+
+The display has 16 inbuilt fonts I've discovered so far ... 
+all of them appear proportional, but that only really shows in the lower case characters
+
+      a0 = 5x7 proportional in lower case so some are 4x7  maybe all fonts do this?
+      a1 = 10x14
+      a2 = 10x16 bold (fat)
+      a3 = 8x14
+      a4 = 7x12 bold (fat)
+      a5 = 6x7 bold (fat)
+      a6 = 6x14  
+      a7 = 5x8 
+      a8 = symbols small  - character map TBD
+      a9 = symbols big - character map TBD
+      aa = 7x16
+      ab = 5x11
+      ac = 6x11 bold (fat)
+      ad = larger font offset ascii seems to have added 18 0x12 to character values 'R' -> 'd' maybe different char set
+      ae = larger font offset ascii seems to have added 15 0x19 to character value 'R' -> 'k' maybe different char set
+      af = all on dot?  maybe a test mode? or maybe the chars were just filled blocks maybe the bitmap mode .... ??
+
+
+
 
 ## Bitmap mode
 
