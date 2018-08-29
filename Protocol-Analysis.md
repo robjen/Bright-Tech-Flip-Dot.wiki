@@ -74,5 +74,24 @@ If you send a message with a bad checksum **and then 'poll'** the display it sho
     <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - nothing ;-(
     
     but ...
-    <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - (nothing but wait ...)
+    <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - (nothing .. but wait ...)
     02 31 03 E1 D5 13                                             - (poll ... and message above is processed) 
+
+So we have a way past the problem, simply get the length right insert 2 bytes at the end (does not matter what they are) and then poll to get the effect!
+
+TODO: reverse engineer the check sum so that we don't have to do this 
+
+
+Now, on to what I've learnt about the display message format
+
+## Breaking down the Message format
+
+So we have a great example in the large destination sign in the original capture which is meant to display something like this:
+
+    Langstone Business    9
+              Park
+
+
+You will see how I got to that conclusion as I worked out the sections of the message
+
+
