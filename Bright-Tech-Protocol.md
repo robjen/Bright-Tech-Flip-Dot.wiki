@@ -149,6 +149,9 @@ all of them appear proportional, but that only really shows in the lower case ch
 
 To Be Determined .... 
 
+So far it seems most characters ' ' 0x20 to '~' 0x7E are supported, so thats upper, lower case and pretty much all symbols are supported in all fonts
+ 
+
 Will test what characters are available in the fonts and describe or photo the symbols, first test of some large symbols tells me they are much larger than my display can do ... I will need to adjust the offsets to see them in segments
 
 
@@ -172,6 +175,39 @@ from a manual on bright tech programmer software ... symbols I might expect to f
 * 3 col space
 * 4 col space      0148
 
+### Symbol Fonts
+
+I have stepped through some of the character codes in the symbol fonts .... and have found the following symbols and tried to explain each one, characters not listed are untested yet or blank. I have pretty much stepped through upper and lower case alphabet in full
+
+Small symbol font:
+
+    41 'A' telephone
+    42 'B' up arrow / unfilled triangle pointing up ?
+    43 'C' British rail symbol 
+    4D 'M' inverted M museum symbol?
+    53 'S' small 'fs' symbol not sure what for
+    54 'T' telephone symbol
+    65 'V' via symbol
+    61 'a' small airplane symbol
+    64 'd' single dot no spacing centre of character
+    76 'v' 'volvo' as a word
+    77 'w' 'volvo' again but shifted down a little?
+
+Large symbols font:
+
+    41 'A' large aeroplane symbol
+    42 'B' massive airplane with 'airport' written through it (to big for my display)
+    43 'C' large BR symbol (to big for my display)
+    44 'D' double left arrow coach symbol?
+    45 'E' rail station sign (too big for my display)
+    46 'F' parent with child symbol
+    47 'G' steam train symbol
+    48 'H' train with tender? or a truck?
+    49 'I' tennis ball symbol
+    4A 'J' musical note symbol
+    4B 'K' tree symbol (maybe xmas tree)
+    4C 'L' two thin parallel lines at bottom of screen?
+    4D 'M' inverted M  maybe for museum
 
 
 ## Bitmap mode
