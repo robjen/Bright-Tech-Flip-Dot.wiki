@@ -242,4 +242,20 @@ Just to increase my data set (maybe help crack checksum?) I flipped my display a
     02 33 03 E1 0A 03 
     02 33 04 E0 00 6A 3A 
 
+so this gives 10 unique valid messages so far ....
 
+
+    02 32 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big original message
+                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
+                73 E4 28 4E A6 50 61 72 6B FE 98 BC 
+    02 31 03 E1 D5 13                                       poll
+    02 32 03 E1 F0 0B                                       Poll
+    02 33 03 E1 0A 03                                       poll
+    02 31 04 E0 00 90 1A                                    response idle
+    02 32 04 E0 00 17 2A                                    response idle
+    02 33 04 E0 00 6A 3A                                    response idle
+    02 31 03 E8 44 01                                       response update
+    02 32 03 E8 61 19                                       response update
+    02 33 03 E8 9B 11                                       response update
+
+on advice from a more maths person I'm going to write the code to brute-force find another dozen messages with the correct checksum (construct short message roll through all 65535 combinations of checksum value looking for display to reply with E8 - busy drawing as I would expect it to,  yes I know it might yield more than one valid checksum value ...)
