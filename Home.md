@@ -49,9 +49,11 @@ The address selection switch also enables a number of short test modes on the di
 
 I strongly advise you to power off the display before opening the back to change any settings and take some simple static precautions, these things are robust but a zap of static could kill the CPU
 
-Dip switch settings
+Dip switch settings 6 bits
 * bits 0-3 value 0-F  1-F = address  not sure about 0 ?
 * bits 4-5 select various test modes in combination with 0-3
 
 TODO list the test modes that I have found and detail address range
 
+    0 - not valid
+    1-F  address of display (1-3 confirmed, assuming up to F ??)
