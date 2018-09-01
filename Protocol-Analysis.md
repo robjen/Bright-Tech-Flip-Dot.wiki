@@ -259,3 +259,40 @@ so this gives 10 unique valid messages so far ....
     02 33 03 E8 9B 11                                       response update
 
 on advice from a more maths person I'm going to write the code to brute-force find another dozen messages with the correct checksum (construct short message roll through all 65535 combinations of checksum value looking for display to reply with E8 - busy drawing as I would expect it to,  yes I know it might yield more than one valid checksum value ...)
+
+additional data set by brute force ...
+
+    02 31 0C E5 E5 20 20 A0 40 40 40 40 FE 17 21 
+    02 31 03 E8 44 01 
+    02 31 0C E5 E5 20 20 A0 40 40 40 41 FE C8 25 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 40 42 FE 82 29 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 40 44 FE 16 31 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 40 48 FE 15 01 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 41 40 FE ED 29 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 42 40 FE C8 31 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 44 40 FE 82 01 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 40 48 40 FE 16 61 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 41 40 40 FE 6A 31
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 42 40 40 FE ED 01 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 44 40 40 FE C8 61 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 40 48 40 40 FE 82 A1 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 41 40 40 40 FE BC 01 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 42 40 40 40 FE 6A 61 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 44 40 40 40 FE ED A1 
+    02 31 03 E8 44 01
+    02 31 0C E5 E5 20 20 A0 48 40 40 40 FE C8 44 
+    02 31 03 E8 44 01
