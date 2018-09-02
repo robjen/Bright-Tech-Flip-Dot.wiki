@@ -28,7 +28,7 @@ some first things I've found out about the controller ....
 
     <pl> 3 digit 'place' code
          my controller has 586 places but many are 'skip' i.e. blank
-         if you enter place mode and set zero <pl> 0 enter
+         if you enter place mode and set max <pl> 585 enter
          then <pl> <sft> key 8 will now step through all 
     
     <pre> fast presets 1-9
