@@ -34,16 +34,14 @@ You can find cheap RS485 USB dongles on ebay and amazon, but be aware that many 
 
 You might get away with 12V supply? I have not tested this. I've run the display as low as 19V, an old laptop power supply is ideal for this if you don't have a bench supply to hand, of course I would **never exceed the 24V rating** and don't get the wiring wrong (although it looks like there is a diode in the display I have to protect against this)
 
-![display power](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092558.jpg)
-
-![display data](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_104412.jpg)
+![display power](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092558.jpg) ![display data](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_104412.jpg)
 
 
 ### Address and Test Modes
 
 Each display has its own address which is set by switches under the back cover, the board is also covered in jumpers that probably change behaviour and enter other test modes for servicing, I have not played with any of the jumper settings only the switches.
 
-TODO insert image inside and switches
+![test mode](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180812_145617.jpg) ![address 1](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180823_165921.jpg)
 
 The address selection switch also enables a number of short test modes on the display which then active when the unit is powered up
 
