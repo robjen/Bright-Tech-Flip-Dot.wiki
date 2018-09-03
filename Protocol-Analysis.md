@@ -80,7 +80,9 @@ If you send a message with a bad checksum **and then 'poll'** the display it sho
 
 So we have a way past the problem, simply get the length right insert 2 bytes at the end (does not matter what they are) and then poll to get the effect!
 
-TODO: reverse engineer the check sum so that we don't have to do this 
+**This only works with the old flip dot display, the LED one I have now acquired and tried this with fails**
+
+TODO: reverse engineer the check sum so that we don't have to do this, more effort is going towards this
 
 
 Now, on to what I've learnt about the display message format
