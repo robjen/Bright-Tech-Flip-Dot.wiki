@@ -47,3 +47,22 @@ some first things I've found out about the controller ....
           7: ?
           8: some sort of diagnostics?
 
+## Some thoughts about the controller ...
+
+Its not very good ...
+
+The user interface is clunky, and it fails to notice a button held for some times as if the CPU is busy somewhere else. when you have used it for a short while you soon adjust to the units 'rhythm' and you get to know when your button press might be ignored. That is just not good, as someone who develops embedded devices I can tell you this is poor.
+
+Looking at the RS485 output ...
+
+Well the LED screens are not helping, they only respond to an active draw message E5 with the E8 reply, they fail to ever reply when they 'polled' with E1 so the controller wastes time polling 3 times then then drawing anyway
+
+The controller seems to mess up its own output slipping a bit or a whole byte every now and again, it recognises that and sends again? but really it should not do that its a low baud rate no excuse for that
+
+The controller itself seems to have some backward compatibility issues ... it polls the flip dot I have and sometimes allows time for the reply and at other times starts broadcasting over the reply as if it was not even bothered about it (see above about LED screens ... that fail to answer for a poll, that has probably rotted the software in the device). so reply and command overlap and the controller has to send again.
+
+Overall its a mess, and error light often flickers and lights on the controller and the message display boards take a while to settle down. Even then they tend to 'glitch' as they redraw probably because the controller lost its way and sent everything again.
+
+I can see this was probably programmed by a smart guy who got a lot out of the processor (8051) and maybe he left the company as other products were made ... why the LED signs don't seem to follow what I've learnt about the dot signs with poll and reply I don't know, that is a backward step? The controller is now a mess of compromise with what looks like a sensible past and a present that does not follow the same standards. The worst is the user interface that will drive you mad.
+
+Last thing I learnt is that the LED no longer contain the bug that lets you get past the incorrect CRC/checksum ... so now I have to crack that if I want to use those.
