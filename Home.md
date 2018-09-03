@@ -34,9 +34,9 @@ You can find cheap RS485 USB dongles on ebay and amazon, but be aware that many 
 
 You might get away with 12V supply? I have not tested this. I've run the display as low as 19V, an old laptop power supply is ideal for this if you don't have a bench supply to hand, of course I would **never exceed the 24V rating** and don't get the wiring wrong (although it looks like there is a diode in the display I have to protect against this)
 
-TODO insert images of connectors power and data
+![display power](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092558.jpg)
 
-TODO label images with what is what ...
+![display data](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_104412.jpg)
 
 
 ### Address and Test Modes
