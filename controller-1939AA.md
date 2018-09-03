@@ -2,15 +2,15 @@
 
 So having acquired one of these along with 2 more LED signs from eBay I hope this will help my efforts decoding the protocol further
 
-![LED and controller](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180902_201826.jpg)
+![1939aa controller](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092208.jpg) ![LED and controller](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180902_201826.jpg) 
+
+
 
 They Came with some cables, but the smaller display had them cut off so I'm going to have to re-wire that one but where connectors are available they are as follows
 
 ![controller connector](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092158.jpg)
 
-![display power](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092558.jpg)
-
-![display data](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_104412.jpg)
+![display power](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_092558.jpg) ![display data](https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/Images/IMG_20180903_104412.jpg)
 
 
 luckily the controller I bought looks to have about 300'odd destinations and is set up to control 3 displays, so once i get everything wired I'll be sniffing the RS485 and seeing what I find
