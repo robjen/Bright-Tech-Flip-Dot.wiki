@@ -66,3 +66,12 @@ Overall its a mess, and error light often flickers and lights on the controller 
 I can see this was probably programmed by a smart guy who got a lot out of the processor (8051) and maybe he left the company as other products were made ... why the LED signs don't seem to follow what I've learnt about the dot signs with poll and reply I don't know, that is a backward step? The controller is now a mess of compromise with what looks like a sensible past and a present that does not follow the same standards. The worst is the user interface that will drive you mad.
 
 Last thing I learnt is that the LED no longer contain the bug that lets you get past the incorrect CRC/checksum ... so now I have to crack that if I want to use those.
+
+a pretty 'raw' hex file of the sniff of all the message is saved here:
+https://github.com/robjen/Bright-Tech-Flip-Dot/blob/master/data/Controller_3dsisplay_all_places.txt
+
+I've annotated one that is a multi screen display looking at working out how it does that, you can see how none of the LED signs respond to the 'poll' (31 = large LED, 32 = small LED, 33 = flipdot) and how sometimes the controller send data during a reply overlapping from the flip dot and how the controller messes up its own transmission and retries or simply just sends same message again showing how bad its firmware is !  (this is quiet short cable clean powered set up) 
+
+I'll write a parse for that file at some point and produce a nicer output, but for now its a good data source
+
+no sign of any bitmap writing to the displays so if thats even possible? I'll probably have to find that from a disassembly of the ROM
