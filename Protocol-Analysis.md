@@ -188,151 +188,57 @@ I can now send text to the display, I used upper and lower case so you can see i
 if you go to the [[protocol page|Bright-Tech-Protocol]] I've documents everything I've found out so far 
 
 
+## EPROM decoding ...
+
+OK so finally managed to borrow an EPROM programmer/reader and pulled the binary from it
+
+see https://github.com/robjen/Bright-Tech-Flip-Dot/tree/master/data for the files .bin .hex and disassembly
+
+I'll annotate the disassembly as i start working it out
+
+but so far .... 
+
+### Checksum calcualtion
+
+there is only one place serial buffer is read and so I've got the state-machine for receive and in that I can see the subroutine call for the checksum generation. I can see this called on receive and send so I have it !
+
+It is 2 single byte strange checksum routines one shifting left one shifting right, Why 2? well there might be better mathematician than me that could tell me why or they simply rolled 2 algorithms and hoped for the best that they would never repeat ?  
+
+
+    Seed    R50=9c
+            R51=26
+    data arrives in r7
+    and byte 0 received (02 start condition) is not passed through this 
+    routine that’s when registers 50,51 get set, everything else including length goes through this 
+
+    Address_6B6A:        // is this the check sum ....   
+        clr         c                    clear carry
+        mov         a,r7                      
+        mov         B,r7
+        xrl         a,Register_50        x-or  50 with received
+        rrc         a                    rotate right lower bit into carry
+        jnc         Address_6B76         no carry jump
+        xrl         a,#0x95              x-or 95
+        clr         c                    clear carry
+    Address_6B76:
+        mov         Register_50,a        save that byte
+        mov         a,B                  recover the data again
+        xrl         a,Register_51        x-or   51 with received
+        rlc         a                    rotate left with carry 
+        jnc         Address_6B81         no carry jump
+        xrl         a,#0x65              x-or 65
+    Address_6B81:
+        mov         Register_51,a        save that byte
+        mov         a,B                  put received byte back into a ?  - don’t care
+        ret
+
+
+
+
+
+
 ## Additional data sets 
 
 a work in progress area ...
 
-Just to increase my data set (maybe help crack checksum?) I flipped my display address to 2 and 3 edited the messages I was sending and repeated some simple tests
-
-    display address 1:
-    02 31 03 E1 D5 13                                      poll
-    02 31 04 E0 00 90 1A                                   response idle
-    02 31 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67     send big message
-                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
-                73 E4 28 4E A6 50 61 72 6B FE 98 BC
-    02 31 03 E8 44 01                                      response update
-    02 31 15 E5 E5 20 28 A6 6D 61 74 74 73 63 6F 64 65     send my message
-                2E 63 6F 6D FE 98 BC 
-    02 31 03 E1 D5 13                                      poll to update
-    02 31 03 E8 44 01                                      response update
-    02 31 03 E1 D5 13                                      poll 
-    02 31 04 E0 00 90 1A                                   response idle
-    
-    
-    display address 2:
-    02 32 03 E1 F0 0B                                       Poll
-    02 32 04 E0 00 17 2A                                    response idle
-    02 32 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big original message
-                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
-                73 E4 28 4E A6 50 61 72 6B FE 98 BC 
-    02 32 03 E1 F0 0B                                       poll to cause update
-    02 32 03 E8 61 19                                       response update  
-    02 32 17 E5 E4 20 20 A0 52 4F 42 45 52 54 E4 27 20      send my message
-                A0 52 6F 62 65 72 74 FE FF FF 
-    02 32 03 E1 F0 0B                                       poll to cause update
-    02 32 03 E8 61 19                                       response update
-    02 32 03 E1 F0 0B                                       poll
-    02 32 04 E0 00 17 2A                                    response idle
-    02 32 03 E1 F0 0B 
-    02 32 04 E0 00 17 2A 
-
-    display address 3:
-
-    02 33 03 E1 0A 03                                       poll
-    02 33 04 E0 00 6A 3A                                    response idle
-    02 33 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big mesage
-                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
-                73 E4 28 4E A6 50 61 72 6B FE 98 BC
-    02 33 03 E1 0A 03                                       poll to update
-    02 33 03 E8 9B 11                                       response update
-    02 33 17 E5 E4 20 20 A0 52 4F 42 45 52 54 E4 27 20      send my message
-                A0 52 6F 62 65 72 74 FE FF FF 
-    02 33 03 E1 0A 03                                       poll to update
-    02 33 03 E8 9B 11                                       response update
-    02 33 03 E1 0A 03                                       poll
-    02 33 04 E0 00 6A 3A                                    response idle
-    02 33 03 E1 0A 03 
-    02 33 04 E0 00 6A 3A 
-
-so this gives 10 unique valid messages so far ....
-
-
-    02 32 27 E5 E5 20 9C AA 39 E4 20 28 A6 4C 61 6E 67      send big original message
-                73 74 6F 6E 65 20 42 75 73 69 6E 65 73 
-                73 E4 28 4E A6 50 61 72 6B FE 98 BC 
-    02 31 03 E1 D5 13                                       poll
-    02 32 03 E1 F0 0B                                       Poll
-    02 33 03 E1 0A 03                                       poll
-    02 31 04 E0 00 90 1A                                    response idle
-    02 32 04 E0 00 17 2A                                    response idle
-    02 33 04 E0 00 6A 3A                                    response idle
-    02 31 03 E8 44 01                                       response update
-    02 32 03 E8 61 19                                       response update
-    02 33 03 E8 9B 11                                       response update
-
-on advice from a more maths person I'm going to write the code to brute-force find another dozen messages with the correct checksum (construct short message roll through all 65535 combinations of checksum value looking for display to reply with E8 - busy drawing as I would expect it to,  yes I know it might yield more than one valid checksum value ...)
-
-additional data set by brute force ...
-
-    BIT walk :
-    02 31 0C E5 E5 20 20 A0 40 40 40 40 FE 17 21 
-    02 31 0C E5 E5 20 20 A0 40 40 40 41 FE C8 25 
-    02 31 0C E5 E5 20 20 A0 40 40 40 42 FE 82 29 
-    02 31 0C E5 E5 20 20 A0 40 40 40 44 FE 16 31 
-    02 31 0C E5 E5 20 20 A0 40 40 40 48 FE 15 01 
-    02 31 0C E5 E5 20 20 A0 40 40 41 40 FE ED 29 
-    02 31 0C E5 E5 20 20 A0 40 40 42 40 FE C8 31 
-    02 31 0C E5 E5 20 20 A0 40 40 44 40 FE 82 01 
-    02 31 0C E5 E5 20 20 A0 40 40 48 40 FE 16 61 
-    02 31 0C E5 E5 20 20 A0 40 41 40 40 FE 6A 31
-    02 31 0C E5 E5 20 20 A0 40 42 40 40 FE ED 01 
-    02 31 0C E5 E5 20 20 A0 40 44 40 40 FE C8 61 
-    02 31 0C E5 E5 20 20 A0 40 48 40 40 FE 82 A1 
-    02 31 0C E5 E5 20 20 A0 41 40 40 40 FE BC 01 
-    02 31 0C E5 E5 20 20 A0 42 40 40 40 FE 6A 61 
-    02 31 0C E5 E5 20 20 A0 44 40 40 40 FE ED A1 
-    02 31 0C E5 E5 20 20 A0 48 40 40 40 FE C8 44 
-    
-    step through values 0-80:
-    02 31 0C E5 E5 20 20 A0 00 40 40 40 FE 15 A6 
-    02 31 0C E5 E5 20 20 A0 01 40 40 40 FE BE 86 
-    02 31 0C E5 E5 20 20 A0 02 40 40 40 FE 68 E6 
-    02 31 0C E5 E5 20 20 A0 03 40 40 40 FE C3 C6 
-    02 31 0C E5 E5 20 20 A0 04 40 40 40 FE EF 26 
-    02 31 0C E5 E5 20 20 A0 05 40 40 40 FE 44 06 
-    02 31 0C E5 E5 20 20 A0 06 40 40 40 FE 92 66 
-    02 31 0C E5 E5 20 20 A0 07 40 40 40 FE 39 46 
-    02 31 0C E5 E5 20 20 A0 08 40 40 40 FE CA C3 
-    02 31 0C E5 E5 20 20 A0 09 40 40 40 FE 61 E3 
-    02 31 0C E5 E5 20 20 A0 0A 40 40 40 FE B7 83 
-    02 31 0C E5 E5 20 20 A0 0B 40 40 40 FE 1C A3 
-    02 31 0C E5 E5 20 20 A0 0C 40 40 40 FE 30 43 
-    D missing? try that again ?
-    02 31 0C E5 E5 20 20 A0 0E 40 40 40 FE 4D 03 
-    02 31 0C E5 E5 20 20 A0 0F 40 40 40 FE E6 23 
-    02 31 0C E5 E5 20 20 A0 10 40 40 40 FE 80 6C 
-    02 31 0C E5 E5 20 20 A0 11 40 40 40 FE 2B 4C 
-    02 31 0C E5 E5 20 20 A0 12 40 40 40 FE FD 2C 
-    02 31 0C E5 E5 20 20 A0 13 40 40 40 FE 56 0C 
-    02 31 0C E5 E5 20 20 A0 14 40 40 40 FE 7A EC 
-    02 31 0C E5 E5 20 20 A0 15 40 40 40 FE D1 CC
-    02 31 0C E5 E5 20 20 A0 16 40 40 40 FE 07 AC
-    02 31 0C E5 E5 20 20 A0 17 40 40 40 FE AC 8C
-    02 31 0C E5 E5 20 20 A0 18 40 40 40 FE 5F 09
-    02 31 0C E5 E5 20 20 A0 19 40 40 40 FE F4 29
-    02 31 0C E5 E5 20 20 A0 1A 40 40 40 FE 22 49
-    02 31 0C E5 E5 20 20 A0 1B 40 40 40 FE 89 69
-    02 31 0C E5 E5 20 20 A0 1C 40 40 40 FE A5 89
-    02 31 0C E5 E5 20 20 A0 1D 40 40 40 FE 0E A9
-    02 31 0C E5 E5 20 20 A0 1E 40 40 40 FE D8 C9
-    02 31 0C E5 E5 20 20 A0 1F 40 40 40 FE 73 E9
-    02 31 0C E5 E5 20 20 A0 20 40 40 40 FE 14 57
-    02 31 0C E5 E5 20 20 A0 21 40 40 40 FE BF 77
-    02 31 0C E5 E5 20 20 A0 22 40 40 40 FE 69 17
-    02 31 0C E5 E5 20 20 A0 23 40 40 40 FE C2 37
-    02 31 0C E5 E5 20 20 A0 24 40 40 40 FE EE D7
-    02 31 0C E5 E5 20 20 A0 25 40 40 40 FE 45 F7
-    02 31 0C E5 E5 20 20 A0 26 40 40 40 FE 93 97
-    02 31 0C E5 E5 20 20 A0 27 40 40 40 FE 38 B7
-    02 31 0C E5 E5 20 20 A0 28 40 40 40 FE CB 32
-    02 31 0C E5 E5 20 20 A0 29 40 40 40 FE 60 12
-    02 31 0C E5 E5 20 20 A0 2A 40 40 40 FE B6 72
-    02 31 0C E5 E5 20 20 A0 2B 40 40 40 FE 1D 52
-    02 31 0C E5 E5 20 20 A0 2C 40 40 40 FE 31 B2
-    02 31 0C E5 E5 20 20 A0 2D 40 40 40 FE 9A 92
-    02 31 0C E5 E5 20 20 A0 2E 40 40 40 FE 4C F2
-    02 31 0C E5 E5 20 20 A0 2F 40 40 40 FE E7 D2
-    02 31 0C E5 E5 20 20 A0 30 40 40 40 FE 81 9D
-    02 31 0C E5 E5 20 20 A0 31 40 40 40 FE 2A BD
-    
-    rest are coming soon ... 
+I was going to see what brute force might tell me, but now I'm working on assembler level!
