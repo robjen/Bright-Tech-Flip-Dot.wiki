@@ -202,7 +202,7 @@ but so far ....
 
 there is only one place serial buffer is read and so I've got the state-machine for receive and in that I can see the subroutine call for the checksum generation. I can see this called on receive and send so I have it !
 
-It is 2 single byte strange checksum routines one shifting left one shifting right, Why 2? well there might be better mathematician than me that could tell me why or they simply rolled 2 algorithms and hoped for the best that they would never repeat ?  
+It is 2 single byte strange checksum routines shifting and different polynomial, Why 2? well there might be better mathematician than me that could tell me why or they simply rolled 2 algorithms and hoped for the best that they would never repeat ?  
 
 
     Seed    R50=9c
