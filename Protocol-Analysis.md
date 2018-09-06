@@ -198,7 +198,7 @@ I'll annotate the disassembly as i start working it out
 
 but so far .... 
 
-### Checksum calcualtion
+### Checksum calculation
 
 there is only one place serial buffer is read and so I've got the state-machine for receive and in that I can see the subroutine call for the checksum generation. I can see this called on receive and send so I have it !
 
