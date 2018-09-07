@@ -123,27 +123,32 @@ Offsets in x and y probably have an upper limit so as not to be mistaken for con
 
 in some cases drawing offsets are simply ignored and everything centres automatically
 
-### Text Font
+### Text Fonts
 
 The display has 16 inbuilt fonts I've discovered so far ... 
-all of them appear proportional, but that only really shows in the lower case characters
+all of them are proportional spaced, but that only really shows in the lower case characters now that I have and LED and the flip dot I can see fonts are different (might also be different per customers ROMs?)
 
-      a0 = 5x7 proportional in lower case so some are 4x7  maybe all fonts do this?
-      a1 = 10x14
-      a2 = 10x16 bold (fat)
-      a3 = 8x14
-      a4 = 7x12 bold (fat)
-      a5 = 6x7 bold (fat)
-      a6 = 6x14  
-      a7 = 5x8 
-      a8 = symbols small  - character map TBD
-      a9 = symbols big - character map TBD
-      aa = 7x16
-      ab = 5x11
-      ac = 6x11 bold (fat)
-      ad = larger font offset ascii seems to have added 18 0x12 to character values 'R' -> 'd' maybe different char set
-      ae = larger font offset ascii seems to have added 15 0x19 to character value 'R' -> 'k' maybe different char set
-      af = all on dot?  maybe a test mode? or maybe the chars were just filled blocks maybe the bitmap mode .... ??
+
+
+           Flip dot              LED 
+      a0 = 5x7 (4x7 lower)       4x7 all case
+      a1 = 10x14                 10x14           - both with lowercase top justify 
+      a2 = 10x16 bold            10x16 bold
+      a3 = 8x16                  8x16            - both lower case 7x16'ish
+      a4 = 7x12 bold             7x12
+      a5 = 6x7 bold              6x7 bold
+      a6 = 6x14 / 7x14           5x7             - led lower case top justify
+      a7 = 5x8  / 4x8            4x7             - led lower case top justify
+      a8 =          symbols small  - see below
+      a9 =           symbols big   - see below
+      aa = 7x16                  7x16
+      ab = 5x11                  5x12
+      ac = 6x11 bold             6x11 bold
+      ad = FLIP 10x14 offset ascii added 18 0x12 to character values 'R' -> 'd'
+      ad =            LED        10x16
+      ae = FLIP 10x16 offset ascii added 15 0x19 to character value 'R' -> 'k'
+      ae =            LED        10x16
+      af = garbage on screen most pixels on 
 
 #### ASCII character set
 
