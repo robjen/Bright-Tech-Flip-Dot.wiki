@@ -179,7 +179,7 @@ from a manual on bright tech programmer software ... symbols I might expect to f
 
 I have stepped through some of the character codes in the symbol fonts .... and have found the following symbols and tried to explain each one, characters not listed are untested yet or blank. I have pretty much stepped through upper and lower case alphabet in full
 
-Small symbol font:
+Small symbol font A8:
 
     41 'A' telephone
     42 'B' up arrow / unfilled triangle pointing up ?
@@ -193,7 +193,7 @@ Small symbol font:
     76 'v' 'volvo' as a word
     77 'w' 'volvo' again but shifted down a little?
 
-Large symbols font:
+Large symbols font A9:
 
     41 'A' large aeroplane symbol
     42 'B' massive airplane with 'airport' written through it (to big for my display)
