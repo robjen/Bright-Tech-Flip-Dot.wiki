@@ -18,7 +18,7 @@ Summary of what I've learnt so far .... all numbers on this page are in HEX form
 
 The address is use by the controller to select each display in the network, and the display replies using its address in a similar message.
 
-**Messages sent to display appear to wipe off after about 1 minute if the controller stops talking to the display, redrawing the same message will not cause the flips to move again but the LEDs will blink and that is undesirable. But polling the display at a regular interval like 20 seconds appears to keep the image in place without the horrible blink effect.**
+**Messages sent to display appear to wipe off after about 1 minute if the controller stops talking to the display, redrawing the same message will not cause the flips to move again but the LEDs will blink and that is undesirable. But polling the display at a regular interval every 10 seconds appears to keep the image in place without the horrible blink effect.**
 
 ## Break Condition
 
