@@ -8,17 +8,17 @@ Summary of what I've learnt so far .... all numbers on this page are in HEX form
 
 *  `<start>` = 0x02
 *  `<address>` = ASCII address 0x31 - 0x3? '1'-'F'? as set by dip switch
-*  `<length>` = length message following from this byte
+*  `<length>` = length message - 3  (start and 2 bytes of checksum not included)
 *  `<command>` = command
 *  `[data ...]` = (optional) data content and additional commands like text sections
    * text sections start with E5 or E4
    * text sections must contain Y,X,Font, .. ASCII data ..
-   * text section ends when a new section starts (another E5,E4) or FE which seems to mean end of all text
-*  `<checksum 2 bytes>` = yet to work out how to generate but have a work around
+   * text section ends when a new section starts (another E5,E4) or FE which signals end of all text
+*  `<checksum 2 bytes>` = see below, all bytes from address to end of data are used to calculate 2 single byte check sums
 
 The address is use by the controller to select each display in the network, and the display replies using its address in a similar message.
 
-**Messages sent to display appear to wipe off after about 1 minute if the controller stops talking to the display, redrawing the same message will not cause the flips to move again but the LEDs will blink and that is undesirable. But polling the display at a regular interval every 10 seconds appears to keep the image in place without the horrible blink effect.**
+**Messages sent to display appear to wipe off after about 1 minute if the controller stops talking to the display, redrawing the same message will not cause the flips to move again but the LEDs will blink and that is undesirable. But polling the display at a regular interval every 20 seconds appears to keep the image in place without the horrible blink effect.**
 
 ## Break Condition
 
@@ -32,7 +32,8 @@ After disassembling the EPROM the 2 check sums are calculated as follows ....
 
     start condition (0x02) is ignored
     for all bytes in the message (except the CRC of course) ...
-    assuming message to CRC is in msg[]    
+    
+    message to CRC is in msg[]    
 
     /* initial seed */
     uint8_t csum0 = 0x9C;
@@ -58,15 +59,15 @@ After disassembling the EPROM the 2 check sums are calculated as follows ....
 So far I have guessed/worked out the following
 
 #### E0 Display Idle/Ready
-This seems to be to be the response when a display is 'ready'. It appears after the display has finished any power up cycle or is 'holding' an image but it is not the response when it draws a new image (see E8).
+This is the response when the display is idle and 'ready'. It is the reply to the E1 message after the display has finished power up cycle or is 'holding' an image but it is not the response when it draws a new image (see E8). I have found that newer LED display break never produce this message although the controller is polling ... this looks like an error in the LED signs, they probably ought to reply.
 
     02 31 04 E0 00 90 1A      - display 1 response to poll 
 
-There appears to be 1 data byte returned but so far I've only seen a value of 00
+The '00' byte has no meaning and appears to be hard coded in the assembler (I had thought it might be additional status information)
 
-#### E1 Poll Display
+#### E1 Poll Display, and Keep Alive
 
-Allows controller to Poll display and ask if for a status response? I don't know if data can be appended to this command since I cannot yet calculate the checksum, but just this command code alone with captured correct checksum work fine.
+Allows controller to Poll display and ask if for a status response. Older flip dot display respect this command and send a reply, newer LED ones do not.
 
 I don't expect the display will ever generate this command
 
@@ -76,30 +77,27 @@ so far I've captured and confirmed the poll of display address 1-3
     02 32 03 E1 F0 0B
     02 33 03 E1 0A 03
 
-Polling the display after a command with a bad checksum seems to cause it to execute the previous command
+All of the displays will eventually wipe clear unless they are polled to keep them alive, I recommend about every 20 seconds is sufficient. 
 
 #### E2 unknown
 #### E3 unknown
 #### E4 unknown
 #### E5 Send Text data to display
 
-This command starts a text drawing session on the display, it should be followed a number of Text Sections (don't know how many 1 to 3 work maybe more?) FE should signal the end of this command and then the final checksum added. A bad checksum can be skipped with the poll workaround, but the length should be computed correctly 
+This command starts a text drawing session on the display, it should be followed a number of Text Sections (don't know how many 1 to 3 work maybe more?) FE signals the end of this command and then the final checksum should be added. 
 
     02 31 xx E5 [text section] [text section] FE cs cs
     
-    xx = length of data following this byte
-    cs = checksum
+    xx = length of entire packet - 3 (start and 2 CRC not included)
+    cs = checksum bytes
 
 #### E6 unknown
 #### E7 unknown
 #### E8 Display Refresh
 
-This appears to be the response when the display is/has run a successful draw cycle. I receive it as a response to the one valid message I have and as a response to the poll work around 
+This appears to be the response when the display is/has run a successful draw cycle. It is received as a response to a valid draw command 
 
     02 31 03 E8 44 01
-
-I does not appear to contain any data bytes
-
 
 ## Text Section
 
@@ -147,8 +145,7 @@ in some cases drawing offsets are simply ignored and everything centres automati
 ### Text Fonts
 
 The display has 16 inbuilt fonts I've discovered so far ... 
-all of them are proportional spaced, but that only really shows in the lower case characters now that I have and LED and the flip dot I can see fonts are different (might also be different per customers ROMs?)
-
+all of them are proportional spaced, but that only really shows in the lower case characters, now that I have and LED and the flip dot I can see fonts are different (might also be different per customers ROMs?)
 
 
            Flip dot              LED 
