@@ -28,9 +28,30 @@ A break condition can be used the 'clear the bus' and probably resets the receiv
 
 ## Checksum
 
-2 bytes of some shift and add combination I can not yet reverse engineer...
+After disassembling the EPROM the 2 check sums are calculated as follows ....
 
-See [[work around | Protocol-Analysis#getting-past-bad-checksum]] I hope that might be able to crack how to calculate this in the future, for now poll the display after sending message to get it to work.
+    start condition (0x02) is ignored
+    for all bytes in the message (except the CRC of course) ...
+    assuming message to CRC is in msg[]    
+
+    /* initial seed */
+    uint8_t csum0 = 0x9C;
+    uint8_t csum1 = 0x26;
+
+    msg[2]=sizeof(msg)-3;  // calculate size to save having to work it out by hand
+    /* calculate */
+    for (int i = 1; i < (sizeof(msg)-3) <; i++)
+    {
+        csum0 ^= msg[i];
+        csum0 = (csum0 >> 1) ^ (csum0 & 0x01? 0x95 : 0);
+
+        csum1 ^= msg[i];
+        csum1 = (csum1 << 1) ^ (csum1 & 0x80? 0x65 : 0);
+    }
+    /* append CRC into last 2 bytes */
+    msg[sizeof(msg)-2]=csum0;
+    msg[sizeof(msg)-1]=csum1;
+
 
 ## Commands
 
