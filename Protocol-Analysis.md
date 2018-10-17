@@ -2,7 +2,7 @@
 
 ## Confirm Findings
 
-so I had a few examples of transmissions on the RS485 bus (see Matts page) ... I've added some notes to those transactions (these are in decimal I'll be using hex after this ... )
+So I had a few examples of transmissions on the RS485 bus (see Matts page) ... I've added some notes to those transactions (these are in decimal but I'll be using hex after this ... )
 
     0, 0,                                                            Break condition 
     2, 49,  3, 225, 213, 19,                                         Polling display 1
@@ -46,7 +46,7 @@ looking at the display poll messages coming from the controller I surmise the fo
     <command> = assume this is command (see later)
     <checksum> = looks like 2 bytes check
 
-given the poll for 3 displays (front side rear) differs only in address but the last 2 bytes vary so much I assume this is a checksum, will need to reverse engineer this (found a trick to get past it read on ...)
+Given the poll for 3 displays (front side rear) differs only in address but the last 2 bytes vary so much I assume this is a checksum, will need to reverse engineer this (found a trick to get past it read on ... also now now how to calculate the checksum having reverse engineered the code in ROM)
 
 I used the messages above and a terminal program to address my display and confirmed it all operated as expected producing the same replies
 
@@ -58,15 +58,15 @@ Like Matt I can send the long message string to my very small display and see th
 This displays immediately the message is received, so I edit 'La' to 'Ab' and send the message again ... it is ignored as I would expect since the checksum is wrong so how am I going to get past this hurdle ?
 
 
-## Getting past bad checksum 
+## Getting past bad checksum (no longer necessary...)
 
 So Matt gave us the clue but he did not make it clear how he got his own string on the display 
 
-So here is a real find ... it looks like there might be a 'feature' (bug) in the display firmware we can exploit !
+So here is a real find ... it looks like there is a 'feature' (bug) in the display firmware we can exploit !
 
-After playing around some more I discover how he did it and I'll make it clearer to understand ...
+After playing around and reading his page more closely I see how he did it and I'll make it clearer to understand ...
 
-If you send a message with a bad checksum **and then 'poll'** the display it shows the message you sent last (ignoring the checksum it seems)
+If you send a message with a bad checksum **and then 'poll'** the display it shows the message you sent last (ignoring the bad checksum in previous message)
 
     I'll mix ascii and HEX just so strings are clearer I hope this help
     
@@ -78,12 +78,11 @@ If you send a message with a bad checksum **and then 'poll'** the display it sho
     <STX>1'åå œª9ä (¦ROBgstone Businessä(N¦Parkþ˜¼L <ENQ>      - (nothing .. but wait ...)
     02 31 03 E1 D5 13                                             - (poll ... and message above is processed) 
 
-So we have a way past the problem, simply get the length right insert 2 bytes at the end (does not matter what they are) and then poll to get the effect!
+So we have a way past the problem, simply get the length right insert 2 bytes at the end (does not matter what they are) and then perform a poll to get the effect!
 
-**This only works with the old flip dot display, the LED one I have now acquired and tried this with fails**
+**This only works with the old flip dot display, the LED one I have tried this with LED signs and is fails to respond in the same way**
 
-TODO: reverse engineer the check sum so that we don't have to do this, more effort is going towards this
-
+Break through .... I reverse engineered the ROM, decoded the assembler and found the CRC routine see [[protocol page|Bright-Tech-Protocol]]  go there now or carry on reading if you're interested in more details of the message format
 
 Now, on to what I've learnt about the display message format
 
@@ -232,9 +231,7 @@ It is 2 single byte strange checksum routines shifting and different polynomial,
         mov         a,B                  put received byte back into a ?  - don’t care
         ret
 
-
-
-
+See [[protocol page|Bright-Tech-Protocol]] for a short snippet of C code to do this
 
 
 ## Additional data sets 
