@@ -80,7 +80,7 @@ If you send a message with a bad checksum **and then 'poll'** the display it sho
 
 So we have a way past the problem, simply get the length right insert 2 bytes at the end (does not matter what they are) and then perform a poll to get the effect!
 
-**This only works with the old flip dot display, I have tried this with a newer LED sign and is fails to respond in the same way**
+**This only works with the old flip dot display, I have tried this with a newer LED sign and it fails to respond in the same way**
 
 Break through .... I reverse engineered the ROM, decoded the assembler and found the CRC routine see [[protocol page|Bright-Tech-Protocol]]  go there now or carry on reading if you're interested in more details of the message format
 
